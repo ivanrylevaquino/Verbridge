@@ -1,0 +1,14 @@
+# CONFIGURATION: Theme colors and font for the whole app live here.
+[theme]
+base = "light"
+primaryColor = "#3b5b7a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f5f7"
+textColor = "#202124"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

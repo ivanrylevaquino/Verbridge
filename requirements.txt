@@ -1,0 +1,14 @@
+# Core
+streamlit>=1.46
+python-dotenv>=1.0
+
+# Database driver (only used if you configure MySQL; the app starts without it)
+pymysql>=1.1
+
+# Romanization libraries. Each one is optional: a missing library shows an
+# "unavailable" message in the interface instead of breaking the app.
+pykakasi>=2.2                            # Japanese -> Romaji
+pypinyin>=0.50                           # Chinese -> Pinyin
+korean-romanizer>=0.25                   # Korean -> Revised Romanization
+cyrtranslit>=1.1                         # Russian (Cyrillic) -> Latin
+arabic-buckwalter-transliteration>=1.0   # Arabic -> Buckwalter transliteration
