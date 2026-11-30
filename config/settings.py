@@ -6,11 +6,15 @@ Values are read from environment variables. For local development, put them in a
 setting has a safe default so the app starts without any keys.
 
 WHERE THINGS GO:
-    - Aiki configuration ... .env file (AIKI_ENDPOINT, AIKI_AUTH_TOKEN; inert until documented)
+    - Aiki translation ..... .env file (AIKI_ENDPOINT, AIKI_AUTH_TOKEN, AIKI_MODEL)
     - Chatbot configuration  .env file (LLM_API_KEY, LLM_API_URL, LLM_MODEL)
   - Default languages ..... .env file (DEFAULT_SOURCE_LANGUAGE / DEFAULT_TARGET_LANGUAGE)
                             or change the fallback values below
   - Database credentials .. .env file (DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME)
+  - Storage mode .......... STORAGE_MODE=local (default) or session (use when deployed)
+
+Every value can also come from Streamlit secrets (.streamlit/secrets.toml locally, or the
+"Secrets" box on Streamlit Community Cloud). Environment variables win when both are set.
 """
 import os
 from dataclasses import dataclass
@@ -25,16 +29,27 @@ except ImportError:
 
 
 def _int_env(name: str, fallback: int) -> int:
-    """Read an integer environment variable, using the fallback if it is missing or invalid."""
+    """Read an integer setting, using the fallback if it is missing or invalid."""
     try:
-        return int(os.getenv(name, fallback))
+        return int(_env(name) or fallback)
     except ValueError:
         return fallback
 
 
+def _secret(name: str) -> str:
+    """Read a value from Streamlit secrets (.streamlit/secrets.toml or the Cloud "Secrets" box)."""
+    try:
+        import streamlit as st
+
+        value = st.secrets.get(name)
+        return str(value) if value not in (None, "") else ""
+    except Exception:  # no secrets file, or running outside Streamlit
+        return ""
+
+
 def _env(name: str, fallback: str = "") -> str:
-    """Read a text environment variable, treating empty values as missing."""
-    return os.getenv(name) or fallback
+    """Read a setting from the environment / .env, then Streamlit secrets; empty counts as missing."""
+    return os.getenv(name) or _secret(name) or fallback
 
 
 def get_settings() -> "Settings":
@@ -46,10 +61,11 @@ def get_settings() -> "Settings":
         default_target_language=_env("DEFAULT_TARGET_LANGUAGE", "ja"),
         # CONFIGURATION: Change the maximum input length here (or set it in .env).
         max_input_chars=_int_env("MAX_INPUT_CHARS", 5000),
-        # FUTURE AIKI INTEGRATION: Values remain inert until Aiki documents its API contract.
+        # Aiki translation (OpenAI-compatible base URL, key and model).
         aiki_endpoint=_env("AIKI_ENDPOINT"),
         aiki_auth_token=_env("AIKI_AUTH_TOKEN"),
-        # FUTURE INTEGRATION: The LLM (chatbot) credentials are read from the .env file.
+        aiki_model=_env("AIKI_MODEL"),
+        # Chatbot credentials (OpenAI-compatible base URL, key and model).
         llm_api_key=_env("LLM_API_KEY"),
         llm_api_url=_env("LLM_API_URL"),
         llm_model=_env("LLM_MODEL"),
@@ -59,6 +75,8 @@ def get_settings() -> "Settings":
         db_user=_env("DB_USER"),
         db_password=_env("DB_PASSWORD"),
         db_name=_env("DB_NAME"),
+        # "local" keeps the library in data/wordcups.sqlite3; "session" keeps it per browser session.
+        storage_mode=_env("STORAGE_MODE", "local").lower(),
     )
 
 
@@ -69,6 +87,7 @@ class Settings:
     max_input_chars: int
     aiki_endpoint: str
     aiki_auth_token: str
+    aiki_model: str
     llm_api_key: str
     llm_api_url: str
     llm_model: str
@@ -77,3 +96,4 @@ class Settings:
     db_user: str
     db_password: str
     db_name: str
+    storage_mode: str

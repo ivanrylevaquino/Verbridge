@@ -40,8 +40,7 @@ LANGUAGES = [
     Language("ko", "Korean", "Hangul"),
     Language("ru", "Russian", "Cyrillic"),
     Language("ar", "Arabic", "Arabic"),
-    # Hindi is listed on purpose without a romanization provider so you can see the
-    # "romanization unavailable" message. See services/romanization_service.py to add one.
+    # Hindi has no offline romanization library; it is romanized only through Aiki.
     Language("hi", "Hindi", "Devanagari"),
 ]
 

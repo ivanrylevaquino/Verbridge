@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WordCups launcher for Linux.
+Verbridge launcher for Linux.
 
 Run from any directory with:
     python run.py
@@ -23,7 +23,7 @@ HASH_FILE = VENV_DIR / ".requirements.sha256"
 
 
 def fail(message: str, exit_code: int = 1) -> None:
-    print(f"WordCups: {message}", file=sys.stderr)
+    print(f"Verbridge: {message}", file=sys.stderr)
     raise SystemExit(exit_code)
 
 
@@ -48,8 +48,8 @@ def install_desktop_launcher() -> None:
     desktop_contents = f"""[Desktop Entry]
 Version=1.0
 Type=Application
-Name=WordCups
-Comment=Open the WordCups language utility
+Name=Verbridge
+Comment=Open the Verbridge language utility
 Exec=/usr/bin/env python3 {quoted_script}
 Terminal=true
 Categories=Education;Development;
@@ -58,7 +58,7 @@ Categories=Education;Development;
     desktop_file.write_text(desktop_contents, encoding="utf-8")
     desktop_file.chmod(0o755)
     print(f"Desktop launcher created: {desktop_file}")
-    print("You can now search for WordCups in your application menu.")
+    print("You can now search for Verbridge in your application menu.")
 
 
 def prepare_environment() -> Path:
@@ -69,7 +69,7 @@ def prepare_environment() -> Path:
         fail(f"Could not find {REQUIREMENTS.name} beside run.py.")
 
     if not VENV_DIR.exists():
-        print("Creating the WordCups virtual environment...")
+        print("Creating the Verbridge virtual environment...")
         subprocess.check_call([sys.executable, "-m", "venv", str(VENV_DIR)])
 
     python = venv_python()
@@ -80,7 +80,7 @@ def prepare_environment() -> Path:
     saved_hash = HASH_FILE.read_text(encoding="utf-8").strip() if HASH_FILE.exists() else ""
 
     if current_hash != saved_hash:
-        print("Installing or updating WordCups dependencies...")
+        print("Installing or updating Verbridge dependencies...")
         subprocess.check_call(
             [str(python), "-m", "pip", "install", "--upgrade", "pip"],
             cwd=PROJECT_DIR,
@@ -91,7 +91,7 @@ def prepare_environment() -> Path:
         )
         HASH_FILE.write_text(current_hash + "\n", encoding="utf-8")
     else:
-        print("WordCups dependencies are already up to date.")
+        print("Verbridge dependencies are already up to date.")
 
     return python
 
@@ -102,7 +102,7 @@ def main() -> None:
         return
 
     python = prepare_environment()
-    print("Starting WordCups at http://localhost:8501")
+    print("Starting Verbridge at http://localhost:8501")
     print("Press Ctrl+C in this terminal to stop the application.")
 
     command = [
