@@ -412,7 +412,7 @@ def _translate_from_cup(source_cup_id: str) -> None:
     if not service.is_connected:
         st.session_state["workspace_message"] = (
             f"Translate triggered from {language_name(source_lang)} Cup. "
-            "Aiki translation provider is not configured. Existing Cup contents were preserved; no simulated translations were produced."
+            "The AI translation provider is not configured. Existing Cup contents were preserved; no simulated translations were produced."
         )
     elif translation_succeeded:
         st.session_state["workspace_message"] = (
@@ -499,7 +499,7 @@ def _render_cup(cup: dict, index: int, total_cups: int, analysis: Optional[Analy
     if should_romanize(current_lang) and trimmed_text:
         if analysis and analysis.pending:
             st.markdown(
-                '<div class="wc-reading wc-reading-pending">Reading the text with Aiki…</div>',
+                '<div class="wc-reading wc-reading-pending">Reading the text with AI…</div>',
                 unsafe_allow_html=True,
             )
         elif analysis and analysis.has_readings:
@@ -528,7 +528,7 @@ def _render_cup(cup: dict, index: int, total_cups: int, analysis: Optional[Analy
 
     # Where the highlighting came from, when it is not the full Aiki analysis
     if analysis and not analysis.pending and analysis.source in ("basic", "mixed"):
-        reason = f" Aiki: {analysis.error}" if analysis.error else " Aiki is not configured."
+        reason = f" AI: {analysis.error}" if analysis.error else " The AI provider is not configured."
         st.caption(
             ("Highlighting uses the basic offline word list, which misses most words." if analysis.source == "basic"
              else "Some sentences use the basic offline word list.") + reason
@@ -545,7 +545,7 @@ def _fetch_word_choices(cup_id: str, language_code: str) -> None:
     try:
         st.session_state[f"choices_{cup_id}"] = (text, suggest_word_choices(text, language_code), "")
     except Exception as error:
-        st.session_state[f"choices_{cup_id}"] = (text, [], f"Aiki could not suggest word choices: {error}")
+        st.session_state[f"choices_{cup_id}"] = (text, [], f"The AI could not suggest word choices: {error}")
 
 
 def _apply_word_choice(cup_id: str, word: str, replacement: str) -> None:
@@ -569,7 +569,7 @@ def _render_word_choices(cup_id: str, language_code: str, text: str) -> None:
         st.caption(error)
         return
     if not choices:
-        st.caption("Aiki found no words with useful alternatives here.")
+        st.caption("The AI found no words with useful alternatives here.")
         return
     for c_index, choice in enumerate(choices):
         st.markdown(f"**{html.escape(choice.word)}** — {html.escape(choice.nuance)}" if choice.nuance
@@ -695,7 +695,7 @@ def _reading_html(analysis: Analysis, language_code: str) -> str:
             if punct:
                 parts.append(html.escape(punct))
     label = html.escape(romanization_scheme(language_code) or "Pronunciation")
-    return f'<div class="wc-reading"><span class="wc-reading-label">{label} · Aiki</span>{"".join(parts)}</div>'
+    return f'<div class="wc-reading"><span class="wc-reading-label">{label} · AI</span>{"".join(parts)}</div>'
 
 
 def render_translator() -> None:
@@ -751,7 +751,7 @@ def render_translator() -> None:
         '<div class="wc-legend-bar"><span class="wc-legend-title">Highlighting:</span>'
         + " ".join(legend_items)
         + (
-            '<span style="color:#2563eb;font-size:0.8rem;margin-left:auto;">⏳ Aiki is analyzing grammar…</span></div>'
+            '<span style="color:#2563eb;font-size:0.8rem;margin-left:auto;">⏳ AI is analyzing grammar…</span></div>'
             if analysis_pending
             else '<span style="color:#94a3b8;font-size:0.8rem;margin-left:auto;">Hover the reading line for details</span></div>'
         ),
@@ -829,7 +829,7 @@ def render_translator() -> None:
     service = get_translation_service()
     if not service.is_connected:
         st.caption(
-            "ℹ️ Translation Integration (Aiki): Not configured. Workspace text is fully editable across all language Cups. "
+            "ℹ️ AI translation: Not configured. Workspace text is fully editable across all language Cups. "
             "Set AIKI_ENDPOINT, AIKI_AUTH_TOKEN and AIKI_MODEL in .env and restart to enable translation."
         )
 

@@ -166,10 +166,10 @@ def render_history_page() -> None:
 # ----------------------------------------------------------------------------- slang
 
 def render_slang_page() -> None:
-    _header("💬 Slang collection", "Slang and casual expressions Aiki explained in your Cups, collected automatically.")
+    _header("💬 Slang collection", "Slang and casual expressions the AI explained in your Cups, collected automatically.")
     languages = library_store.slang_languages()
     if not languages:
-        st.info("No slang collected yet. When Aiki underlines slang in a Cup, it is added here.")
+        st.info("No slang collected yet. When the AI underlines slang in a Cup, it is added here.")
         return
     choice = st.segmented_control(
         "Language", ["all", *languages], default="all", key="slang_filter",

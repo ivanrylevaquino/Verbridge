@@ -1,7 +1,7 @@
 # Core
 streamlit==1.67.0                        # pinned: the version this app is tested with
 python-dotenv>=1.0
-openai>=1.40                             # Chatbot (OpenAI-compatible Aiki Labs API)
+openai>=1.40                             # Chatbot (any OpenAI-compatible API; we use DeepSeek)
 
 # Database driver (only used if you configure MySQL; the app starts without it)
 pymysql>=1.1

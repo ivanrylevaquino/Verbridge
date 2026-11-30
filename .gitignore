@@ -5,3 +5,6 @@ data/
 __pycache__/
 *.pyc
 .streamlit/secrets.toml
+
+# Presentation files (submitted on MS Teams, not part of the app)
+submission/

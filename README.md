@@ -14,7 +14,7 @@ Built for *Applications of Data Science and AI*, Final Project (CSIT349).
 Team: Paltingca, Kim Joshua C. & Aquino, Ivan R.
 
 - **Live app:** _add your Streamlit Community Cloud link here_
-- **Repository:** https://github.com/ivanrylevaquino/Wordcups
+- **Repository:** https://github.com/ivanrylevaquino/Verbridge
 
 ---
 
@@ -46,7 +46,7 @@ Team: Paltingca, Kim Joshua C. & Aquino, Ivan R.
 
 | | |
 |---|---|
-| **LLM** | `gpt-6-luna` through the course's Aiki Labs OpenAI-compatible API (`openai` Python client) |
+| **LLM** | DeepSeek `deepseek-flash` through its OpenAI-compatible API (`openai` Python client): fast, low cost, and reliable with our strict JSON output |
 | **Framework** | Streamlit (Python) |
 | **Storage** | SQLite locally; in-memory per browser session when deployed (`STORAGE_MODE=session`) |
 
@@ -85,12 +85,12 @@ With the filter off, Verbi refuses it with `reason_code: injection`.
 Requires Python 3.10–3.13 (3.12 recommended).
 
 ```bash
-git clone https://github.com/ivanrylevaquino/Wordcups.git
-cd Wordcups
+git clone https://github.com/ivanrylevaquino/Verbridge.git
+cd Verbridge
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env               # then put your API key in .env
+cp .env.example .env               # then put your DeepSeek API key in .env
 streamlit run app.py
 ```
 
@@ -102,13 +102,16 @@ Settings (`.env` or `.streamlit/secrets.toml`, see the `.example` files):
 |---|---|
 | `LLM_API_URL`, `LLM_API_KEY`, `LLM_MODEL` | Verbi tutor (falls back to the `AIKI_*` values) |
 | `AIKI_ENDPOINT`, `AIKI_AUTH_TOKEN`, `AIKI_MODEL` | Translation, grammar analysis, readings, word choices |
+
+Both groups take any OpenAI-compatible API; we use DeepSeek (`https://api.deepseek.com/v1`, model
+`deepseek-flash`). The `AIKI_*` names are kept from the course's original Aiki Labs provider.
 | `STORAGE_MODE` | `local` (SQLite file, default) or `session` (per browser session) |
 
 ## Deploy on Streamlit Community Cloud
 
 1. Push this repository to GitHub (public).
 2. On https://share.streamlit.io create an app: main file `app.py`, Python **3.12** (Advanced settings).
-3. In **Settings → Secrets**, paste the contents of `.streamlit/secrets.toml.example` with your real key,
+3. In **Settings → Secrets**, paste the contents of `.streamlit/secrets.toml.example` with your real DeepSeek key,
    keeping `STORAGE_MODE = "session"` so visitors don't share one database.
 
 **API keys are never committed:** `.env` and `.streamlit/secrets.toml` are gitignored.
@@ -129,7 +132,7 @@ components/
 services/
   tutor_prompt.py              Verbi system prompt
   tutor_service.py             Verbi requests and code-level prompt defenses
-  aiki_client.py               Shared OpenAI-compatible client for the workspace
+  aiki_client.py               Shared OpenAI-compatible client for the workspace (DeepSeek)
   translation_service.py       Translation (with tone)
   grammar_service.py           Grammar roles, readings and slang via the LLM (cached)
   word_choice_service.py       Word alternatives
@@ -152,3 +155,6 @@ docs/                          Red-team results
 - Changed from the proposal: Streamlit + SQLite instead of React / Spring Boot / PostgreSQL, and no
   Google sign-in (to fit the term and deploy on Streamlit Cloud); translation and listening were
   added back as supporting features around the tutor.
+- Changed model: we started on the course's Aiki Labs API (`gpt-6-luna`), but its backend began
+  rejecting every request with an expired-key error, so we moved to DeepSeek. Because the app uses the
+  OpenAI-compatible format, this only needed new settings, not code changes.

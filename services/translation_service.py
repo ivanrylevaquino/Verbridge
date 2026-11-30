@@ -96,14 +96,14 @@ class AikiTranslationService(TranslationService):
         if not self.is_connected:
             return TranslationResult(
                 status=STATUS_NOT_CONFIGURED,
-                message="Aiki is not configured (set AIKI_ENDPOINT, AIKI_AUTH_TOKEN and AIKI_MODEL in .env).",
+                message="The AI provider is not configured (set AIKI_ENDPOINT, AIKI_AUTH_TOKEN and AIKI_MODEL in .env).",
             )
         try:
             translated = self._request_translation(text, source_language, target_language, tone)
         except Exception as error:  # network, auth, quota, truncation, or missing library
             return TranslationResult(status=STATUS_ERROR, message=f"Translation failed: {error}")
         if not translated:
-            return TranslationResult(status=STATUS_ERROR, message="Aiki returned an empty translation.")
+            return TranslationResult(status=STATUS_ERROR, message="The AI returned an empty translation.")
         return TranslationResult(status=STATUS_OK, translated_text=translated)
 
     def _request_translation(self, text: str, source_language: str, target_language: str, tone: str) -> str:

@@ -221,14 +221,14 @@ def romanize(text: str, language_code: str, use_aiki: bool = True) -> Romanizati
             return RomanizationResult(
                 status=STATUS_OK,
                 text=_aiki_romanize(text, language_code),
-                scheme=f"{AIKI_SCHEMES[language_code]} · Aiki",
+                scheme=f"{AIKI_SCHEMES[language_code]} · AI",
             )
         except Exception as error:  # fall back to the local library below
             aiki_error = str(error)
 
     provider = PROVIDERS.get(language_code)
     if provider is None:
-        reason = f"Aiki romanization failed ({aiki_error})." if aiki_error else "No provider is registered."
+        reason = f"AI romanization failed ({aiki_error})." if aiki_error else "No provider is registered."
         return RomanizationResult(
             status=STATUS_UNAVAILABLE,
             message=f"Romanization is not available for this language right now. {reason}",
@@ -249,5 +249,5 @@ def romanize(text: str, language_code: str, use_aiki: bool = True) -> Romanizati
             message=f"Romanization failed for this text ({error}).",
         )
 
-    scheme = provider.scheme + (" · offline fallback (Aiki unavailable)" if aiki_error else "")
+    scheme = provider.scheme + (" · offline fallback (AI unavailable)" if aiki_error else "")
     return RomanizationResult(status=STATUS_OK, text=romanized, scheme=scheme)

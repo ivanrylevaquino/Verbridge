@@ -22,7 +22,7 @@ from dataclasses import dataclass
 try:
     # python-dotenv reads the ".env" file into environment variables.
     from dotenv import load_dotenv
-    load_dotenv()
+    load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
 except ImportError:
     # The app still works without python-dotenv; variables must then be set in the shell.
     pass
